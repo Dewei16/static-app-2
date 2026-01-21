@@ -1,0 +1,182 @@
+/* --- Variables & Reset --- */
+:root {
+    --primary-color: #49BBBD; /* Main Teal */
+    --secondary-color: #F48C06; /* Orange Accent */
+    --text-dark: #252641; 
+    --text-heading: #2F327D;
+    --bg-light-blue: #F0F8FF;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Offset for fixed navbar */
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', sans-serif;
+}
+
+/* --- Utilities --- */
+.text-teal { color: var(--primary-color) !important; }
+.bg-teal { background-color: var(--primary-color) !important; }
+.text-orange { color: var(--secondary-color); }
+.bg-orange-custom { background-color: var(--secondary-color); }
+.text-heading { color: var(--text-heading); }
+.ls-1 { letter-spacing: 1px; }
+.fs-7 { font-size: 0.85rem; }
+.object-fit-cover { object-fit: cover; }
+.section-title { color: var(--text-heading); font-size: 2.5rem; }
+
+/* --- Navbar --- */
+.navbar {
+    transition: all 0.3s ease;
+}
+.navbar-nav .nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    margin-right: 20px;
+    font-weight: 500;
+}
+.navbar-nav .nav-link:hover, .navbar-nav .nav-link.active {
+    color: #fff !important;
+    font-weight: 700;
+}
+.logo-box {
+    width: 40px;
+    height: 40px;
+    background: white;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    transform: rotate(45deg); 
+}
+.logo-box i { transform: rotate(-45deg); }
+
+/* --- Header / Home --- */
+.header-area {
+    background: linear-gradient(110deg, #49BBBD 0%, #3FB9BD 100%);
+    padding-bottom: 180px; 
+    position: relative;
+    overflow: hidden;
+}
+.wave-bottom {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+    z-index: 1;
+}
+.wave-bottom svg {
+    width: 100%;
+    height: 150px;
+}
+.btn-hero {
+    background-color: rgba(255,255,255,0.3);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: 0.3s;
+}
+.btn-hero:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+.student-img {
+    height: 600px;
+    object-fit: cover;
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+}
+
+/* --- Cards & Features --- */
+.feature-card {
+    transition: transform 0.3s ease;
+    margin-top: 50px; 
+}
+.feature-card:hover { transform: translateY(-10px); }
+.shadow-custom { box-shadow: 0 20px 60px rgba(42, 44, 114, 0.08); }
+.icon-circle {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    margin-top: -60px;
+    position: relative;
+}
+.bg-primary-custom { background-color: #5B72EE; }
+.bg-info-custom { background-color: #29B9E7; }
+
+/* --- Resources / Course Spines --- */
+.course-spine {
+    width: 60px;
+    border-radius: 50px;
+    display: flex; align-items: center; justify-content: center;
+    writing-mode: vertical-rl; text-orientation: mixed;
+    transform: rotate(180deg);
+    color: white; font-weight: 600; font-size: 0.9rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    opacity: 0.85;
+}
+.course-spine:hover { transform: rotate(180deg) translateY(-5px); opacity: 1; }
+.bg-orange { background: linear-gradient(to bottom, #FF9F43, #E67E22); }
+.bg-pink { background: linear-gradient(to bottom, #F48FB1, #E91E63); }
+.bg-blue { background: linear-gradient(to bottom, #5DADE2, #3498DB); }
+
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.btn-outline-teal {
+    color: var(--primary-color);
+    border: 1px solid var(--primary-color);
+    transition: all 0.3s ease;
+    background: transparent;
+}
+.btn-outline-teal:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+/* --- Contact Section Styles --- */
+.contact-form .form-control {
+    border: 1px solid #e0e0e0;
+    padding: 12px 20px;
+    border-radius: 12px;
+}
+.contact-form .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(73, 187, 189, 0.25);
+}
+.map-container iframe {
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* --- Footer --- */
+.footer-dark { background-color: #252641; }
+.btn-teal {
+    background-color: var(--primary-color);
+    border: none;
+    transition: background 0.3s;
+}
+.btn-teal:hover { background-color: #3FB9BD; }
+.footer-dark .logo-box { background: transparent; border: none; box-shadow: none; }
+.footer-dark .logo-box i { transform: rotate(0deg); }
+
+/* --- Responsive --- */
+@media (max-width: 991px) {
+    .header-area { padding-bottom: 100px; }
+    .hero-image-col { display: none; }
+    .course-card-expanded { flex-direction: column; align-items: flex-start !important; height: auto !important; }
+    .course-card-expanded img { width: 100% !important; height: 200px !important; margin-bottom: 1rem; }
+    .map-container { height: 300px; margin-top: 2rem; }
+}
