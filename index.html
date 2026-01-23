@@ -8,19 +8,35 @@
     
     <style>
         body { scroll-behavior: smooth; font-family: sans-serif; }
+        
+        /* Navbar Styling */
+        .navbar { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+
+        /* Home/Hero Styling */
         .hero-bg {
-            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1200&q=80');
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=1200&q=80');
             background-size: cover;
             background-position: center;
-            min-height: 60vh;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
+
         section { padding: 60px 0; }
-        .navbar { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        
+        /* Map Container */
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border-radius: 8px;
+        }
     </style>
 </head>
-<body>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="100">
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top" id="mainNav">
         <div class="container">
             <a class="navbar-brand fw-bold" href="#home">EduHub</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
@@ -28,23 +44,26 @@
             </button>
             <div class="collapse navbar-collapse" id="navContent">
                 <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
                     <li class="nav-item"><a class="nav-link" href="#categories-section">Categories</a></li>
                     <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <div id="home">
-        <header id="introduction" class="hero-bg d-flex align-items-center text-white text-center">
+    <section id="home" class="p-0">
+        
+        <div id="introduction" class="hero-bg text-white text-center p-5">
             <div class="container">
                 <h1 class="display-4 fw-bold">Educational Resource Hub</h1>
                 <p class="lead">Your one-stop destination for digital learning and growth.</p>
+                <a href="#categories-section" class="btn btn-primary btn-lg mt-3">Browse Categories</a>
             </div>
-        </header>
+        </div>
 
-        <section id="featured" class="container">
+        <div id="featured" class="container py-5">
             <h2 class="text-center mb-4">Featured Resources</h2>
             <div class="row g-4">
                 <div class="col-md-6">
@@ -64,31 +83,37 @@
                     </div>
                 </div>
             </div>
-        </section>
-    </div>
+        </div>
+    </section>
 
     <section id="categories-section" class="bg-light">
         <div class="container">
             <h2 class="text-center mb-4">Explore Our Categories</h2>
             
-            <div id="categories" class="mb-5">
-                <div class="list-group">
-                    <a href="#" class="list-group-item list-group-item-action">Web Development</a>
-                    <a href="#" class="list-group-item list-group-item-action">Project Management</a>
-                    <a href="#" class="list-group-item list-group-item-action">Cloud Computing</a>
+            <div id="categories" class="mb-5 text-center">
+                <div class="btn-group" role="group">
+                    <button type="button" class="btn btn-outline-dark">Web Development</button>
+                    <button type="button" class="btn btn-outline-dark">Project Management</button>
+                    <button type="button" class="btn btn-outline-dark">Cloud Computing</button>
                 </div>
             </div>
 
-            <div id="resources" class="row">
-                <div class="col-12"><h3 class="h5 mb-3">Sample Resources</h3></div>
-                <div class="col-md-4 mb-3">
-                    <div class="p-3 border rounded bg-white">HTML5 Basics PDF</div>
+            <div id="resources" class="row g-3">
+                <div class="col-12 text-center"><h3 class="h5 mb-3">Sample Resources</h3></div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded bg-white shadow-sm text-center">
+                        <i class="fas fa-file-code mb-2"></i> HTML5 Basics PDF
+                    </div>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <div class="p-3 border rounded bg-white">CSS Grid Video</div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded bg-white shadow-sm text-center">
+                        <i class="fas fa-video mb-2"></i> CSS Grid Video
+                    </div>
                 </div>
-                <div class="col-md-4 mb-3">
-                    <div class="p-3 border rounded bg-white">Scrum Guide 2024</div>
+                <div class="col-md-4">
+                    <div class="p-4 border rounded bg-white shadow-sm text-center">
+                        <i class="fas fa-book mb-2"></i> Scrum Guide 2024
+                    </div>
                 </div>
             </div>
         </div>
@@ -96,29 +121,49 @@
 
     <section id="about">
         <div class="container">
-            <div class="row">
-                <div class="col-md-6">
-                    <div id="mission" class="mb-4">
-                        <h2 class="fw-bold">Our Mission</h2>
-                        <p>We aim to provide accessible, high-quality educational materials to learners worldwide, empowering them to build the future through technology.</p>
+            <div class="row align-items-center g-5">
+                
+                <div class="col-lg-6">
+                    <div id="mission">
+                        <h2 class="fw-bold mb-3">Our Mission</h2>
+                        <p class="lead text-muted">We aim to provide accessible, high-quality educational materials to learners worldwide, empowering them to build the future through technology.</p>
+                        <p>Through collaboration and open access, we believe knowledge should be shared freely and efficiently.</p>
                     </div>
                 </div>
-                <div class="col-md-6">
-                    <div id="contact" class="p-4 bg-dark text-white rounded">
-                        <h2 class="h4">Contact Us</h2>
-                        <ul class="list-unstyled">
-                            <li>Email: support@eduhub.com</li>
-                            <li>Phone: +1 (555) 123-4567</li>
-                            <li>Location: Manila, Philippines</li>
-                        </ul>
+
+                <div class="col-lg-6">
+                    <div id="contact" class="card shadow border-0">
+                        <div class="card-body p-4">
+                            <h3 class="h4 mb-4">Contact Us</h3>
+                            
+                            <form class="mb-4">
+                                <div class="mb-3">
+                                    <label class="form-label">Email address</label>
+                                    <input type="email" class="form-control" placeholder="name@example.com">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Message</label>
+                                    <textarea class="form-control" rows="3"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Send Message</button>
+                            </form>
+
+                            <div class="map-container">
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.326880867888!2d121.03749731483984!3d14.58066558981442!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397c84852c5c93d%3A0x6b4f73b624599520!2sManila%2C%20Metro%20Manila!5e0!3m2!1sen!2sph!4v1677140000000!5m2!1sen!2sph" 
+                                        allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
 
-    <footer class="py-4 bg-light border-top text-center">
-        <p class="text-muted mb-0">© 2026 EduHub Mock Exam. All Rights Reserved.</p>
+    <footer class="py-4 bg-dark text-white text-center mt-auto">
+        <div class="container">
+            <p class="mb-0">© 2026 EduHub Mock Exam. All Rights Reserved.</p>
+        </div>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
